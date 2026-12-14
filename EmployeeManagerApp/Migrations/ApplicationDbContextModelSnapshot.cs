@@ -15,7 +15,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261214015532_InitialCreate";
+    public override string LastMigrationId => "20261214094456_AddEquipmentTable";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -34,11 +34,11 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
 
                 SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
 
-                b.Property<string>("FullName")
+                b.Property<string>("Department")
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
-                b.Property<string>("Name")
+                b.Property<string>("FullName")
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
@@ -48,6 +48,30 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.HasKey("Id");
 
                 b.ToTable("Employees");
+            });
+
+        modelBuilder.Entity("EmployeeManagerApp.Models.Equipment", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<string>("Category")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("ItemName")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<decimal>("Price")
+                    .HasColumnType("decimal(18,2)");
+
+                b.HasKey("Id");
+
+                b.ToTable("Equipment");
             });
 #pragma warning restore 612, 618
     }
